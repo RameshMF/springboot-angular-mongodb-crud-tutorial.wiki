@@ -2,6 +2,12 @@ This tutorial shows how to write a Java program to connect to a standalone Mongo
 
 MongoDB is a NoSQL cross-platform document-oriented database. It is one of the most popular databases available.
 
+# Tools and Technologies Used
+* Java (JDK) 10
+* Maven 3.5+
+* Eclipse Neon
+* MongoDB 3.12.0
+
 # Installing MongoDB
 Use the following article to install MongoDB on Windows 10.
 
