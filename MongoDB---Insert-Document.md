@@ -4,7 +4,7 @@ In this post, we will learn how to insert single and multiple documents in Mongo
 db.collection.insertOne() inserts a single document into a collection.
 
 The following example inserts a new document into the posts collection. If the document does not specify an _id field, MongoDB adds the _id field with an ObjectId value to the new document.
-```shell
+```
 > db.posts.insertOne({
     title: 'MongoDB Overview',
     description: 'MongoDB is no sql database',
