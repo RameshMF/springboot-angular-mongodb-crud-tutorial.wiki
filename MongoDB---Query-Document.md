@@ -162,19 +162,3 @@ Following example will show all the tutorials written by 'Java Guides' or whose 
    "likes": "100"
 }
 ```
-# Using AND and OR Together
-## Example
-The following example will show the documents that have likes greater than 10 and whose title is either 'MongoDB Overview' or by is 'Java Guides'. Equivalent SQL where clause is 'where likes>10 AND (by = 'Java Guides' OR title = 'MongoDB Overview')'
-```
->db.mycol.find({"likes": {$gt:10}, $or: [{"by": "tutorials point"},
-   {"title": "MongoDB Overview"}]}).pretty()
-{
-   "_id": ObjectId(7df78ad8902c),
-   "title": "MongoDB Overview", 
-   "description": "MongoDB is no sql database",
-   "by": "Java Guides",
-   "url": "https://javaguides.net",
-   "tags": ["mongodb", "database", "NoSQL"],
-   "likes": "100"
-}
-```
