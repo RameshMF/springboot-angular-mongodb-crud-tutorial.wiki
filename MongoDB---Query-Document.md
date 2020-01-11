@@ -113,7 +113,7 @@ To display the results in a formatted way, you can use pretty() method.
 ## Syntax
 In the find() method, if you pass multiple keys by separating them by ',' then MongoDB treats it as AND condition. Following is the basic syntax of AND −
 ```
-> db.mycol.find(
+> db.posts.find(
    {
       $and: [
          {key1: value1}, {key2:value2}
@@ -124,7 +124,7 @@ In the find() method, if you pass multiple keys by separating them by ',' then M
 ## Example
 Following example will show all the tutorials written by 'Java Guides' and whose title is 'MongoDB Overview'.
 ```
->db.mycol.find({$and:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty() {
+>db.posts.find({$and:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty() {
    "_id": ObjectId(7df78ad8902c),
    "title": "MongoDB Overview", 
    "description": "MongoDB is no sql database",
