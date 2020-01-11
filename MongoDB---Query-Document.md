@@ -124,7 +124,9 @@ In the find() method, if you pass multiple keys by separating them by ',' then M
 ## Example
 Following example will show all the tutorials written by 'Java Guides' and whose title is 'MongoDB Overview'.
 ```
->db.posts.find({$and:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty() {
+>db.posts.find({$and:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty();
+
+ {
    "_id": ObjectId(7df78ad8902c),
    "title": "MongoDB Overview", 
    "description": "MongoDB is no sql database",
@@ -151,7 +153,8 @@ To query documents based on the OR condition, you need to use $or keyword. Follo
 ## Example
 Following example will show all the tutorials written by 'Java Guides' or whose title is 'MongoDB Overview'.
 ```
-> db.posts.find({$or:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty()
+> db.posts.find({$or:[{"by":"Java Guides"},{"title": "MongoDB Overview"}]}).pretty();
+
 {
    "_id": ObjectId(7df78ad8902c),
    "title": "MongoDB Overview", 
