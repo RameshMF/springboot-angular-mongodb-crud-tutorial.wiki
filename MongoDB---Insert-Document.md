@@ -24,8 +24,20 @@ Here "posts" is our collection name. If the collection doesn't exist in the data
 
 To retrieve the document that you just inserted, query the collection:
 ```
-> db.posts.find();
-{ "_id" : ObjectId("5e1823977695f4d696a05984"), "title" : "MongoDB Overview", "description" : "MongoDB is no sql database", "by" : "Java Guides", "url" : "https://www.javaguides.net", "tags" : [ "mongodb", "database", "NoSQL" ], "likes" : 500 }
+> db.posts.find().pretty();
+{
+        "_id" : ObjectId("5e198ead41b7a7bd66f65982"),
+        "title" : "MongoDB Overview",
+        "description" : "MongoDB is no sql database",
+        "by" : "Java Guides",
+        "url" : "https://www.javaguides.net",
+        "tags" : [
+                "mongodb",
+                "database",
+                "NoSQL"
+        ],
+        "likes" : 500
+}
 ```
 
 # Insert Multiple Documents
@@ -73,13 +85,57 @@ insertMany() returns a document that includes the newly inserted documents _id f
 
 To retrieve the inserted documents, query the collection:
 ```
-> db.posts.find();
-{ "_id" : ObjectId("5e1823977695f4d696a05984"), "title" : "MongoDB Overview", "description" : "MongoDB is no sql database", "by" : "Java Guides", "url" : "https://www.javaguides.net", "tags" : [ "mongodb", "database", "NoSQL" ], "likes" : 500 }
-{ "_id" : ObjectId("5e18246f7695f4d696a05985"), "title" : "MongoDB Overview", "description" : "MongoDB is no sql database", "by" : "Java Guides", "url" : "https://javaguides.net", "tags" : [ "mongodb", "database", "NoSQL" ], "likes" : 100 }
-{ "_id" : ObjectId("5e18246f7695f4d696a05986"), "title" : "NoSQL Database", "description" : "NoSQL database doesn't have tables", "by" : "Java Guides", "url" : "https://javaguides.net", "tags" : [ "mongodb", "database", "NoSQL" ], "likes" : 20, "comments" : [ { "user" : "user1", "message" : "My first comment", "dateCreated" : ISODate("2013-12-10T09:35:00Z"), "like" : 0 } ] }
+> db.posts.find().pretty();
+{
+        "_id" : ObjectId("5e198ead41b7a7bd66f65982"),
+        "title" : "MongoDB Overview",
+        "description" : "MongoDB is no sql database",
+        "by" : "Java Guides",
+        "url" : "https://www.javaguides.net",
+        "tags" : [
+                "mongodb",
+                "database",
+                "NoSQL"
+        ],
+        "likes" : 500
+}
+{
+        "_id" : ObjectId("5e198f8e41b7a7bd66f65983"),
+        "title" : "MongoDB Overview",
+        "description" : "MongoDB is no sql database",
+        "by" : "Java Guides",
+        "url" : "https://javaguides.net",
+        "tags" : [
+                "mongodb",
+                "database",
+                "NoSQL"
+        ],
+        "likes" : 100
+}
+{
+        "_id" : ObjectId("5e198f8e41b7a7bd66f65984"),
+        "title" : "NoSQL Database",
+        "description" : "NoSQL database doesn't have tables",
+        "by" : "Java Guides",
+        "url" : "https://javaguides.net",
+        "tags" : [
+                "mongodb",
+                "database",
+                "NoSQL"
+        ],
+        "likes" : 20,
+        "comments" : [
+                {
+                        "user" : "user1",
+                        "message" : "My first comment",
+                        "dateCreated" : ISODate("2013-12-10T09:35:00Z"),
+                        "like" : 0
+                }
+        ]
+}
 ```
 # Insert Behavior
-#3 Collection Creation
+## Collection Creation
 If the collection does not currently exist, insert operations will create the collection.
 
 ## _id Field
