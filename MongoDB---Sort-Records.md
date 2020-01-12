@@ -9,12 +9,10 @@ The basic syntax of the sort() method is as follows −
 > db.COLLECTION_NAME.find().sort({KEY:1})
 ```
 ## Example
-Consider the collection "posts" has the following data.
+Consider the collection "posts" with following documents.
 
 ```
-> db.posts.find().pretty();
-{
-        "_id" : ObjectId("5e184a067695f4d696a0598d"),
+db.posts.insertMany([{
         "title" : "MongoDB Overview",
         "description" : "MongoDB is no sql database",
         "by" : "Java Guides",
@@ -25,9 +23,8 @@ Consider the collection "posts" has the following data.
                 "NoSQL"
         ],
         "likes" : 100
-}
+},
 {
-        "_id" : ObjectId("5e184a067695f4d696a0598e"),
         "title" : "NoSQL Database",
         "description" : "NoSQL database doesn't have tables",
         "by" : "Java Guides",
@@ -46,9 +43,8 @@ Consider the collection "posts" has the following data.
                         "like" : 0
                 }
         ]
-}
+},
 {
-        "_id" : ObjectId("5e18544a7695f4d696a0598f"),
         "title" : "MongoDB CRUD Operations",
         "description" : "MongoDB CRUD Operations",
         "by" : "Java Guides",
@@ -67,7 +63,7 @@ Consider the collection "posts" has the following data.
                         "like" : 0
                 }
         ]
-}
+}]);
 ```
 Following example will display the documents sorted by title in the descending order.
 
