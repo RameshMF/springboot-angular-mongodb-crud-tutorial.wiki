@@ -2,6 +2,44 @@ In this post, we will see how to get the selected fields of the documents rather
 
 In MongoDB, projection means selecting only the necessary data rather than selecting a whole of the data of a document. If a document has 5 fields and you need to show only 3, then select only 3 fields from them.
 
+The examples on this page use the posts collection. To populate the posts collection, run the following:
+```
+db.posts.insertMany([
+   {
+      title: 'MongoDB Overview', 
+      description: 'MongoDB is no sql database',
+      by: 'Java Guides',
+      url: 'https://javaguides.net',
+      tags: ['mongodb', 'database', 'NoSQL'],
+      likes: 100
+   },
+	
+   {
+      title: 'NoSQL Database', 
+      description: "NoSQL database doesn't have tables",
+       by: 'Java Guides',
+      url: 'https://javaguides.net',
+      tags: ['mongodb', 'database', 'NoSQL'],
+      likes: 20, 
+      comments: [	
+         {
+            user:'user1',
+            message: 'My first comment',
+            dateCreated: new Date(2013,11,10,2,35),
+            like: 0 
+         }
+      ]
+   }
+]);
+
+{
+        "acknowledged" : true,
+        "insertedIds" : [
+                ObjectId("5e18246f7695f4d696a05985"),
+                ObjectId("5e18246f7695f4d696a05986")
+        ]
+}
+```
 # The find() Method
 In MongoDB's find() method, the second optional parameter is a list of fields that you want to retrieve. In MongoDB, when you execute find() method, then it displays all fields of a document. To limit this, you need to set a list of fields with value 1 or 0. 1 is used to show the field while 0 is used to hide the fields.
 
