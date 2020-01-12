@@ -60,7 +60,7 @@ The method returns a document with the status of the operation.
 # Delete Only One Document that Matches a Condition
 To delete at most a single document that matches a specified filter (even though multiple documents may match the specified filter) use the db.collection.deleteOne() method.
 
-The following example deletes the first document where status is "D":
+The following example deletes the first document where title is "MongoDB Overview":
 ```
 db.posts.deleteOne( { title: "MongoDB Overview" } )
 ```
